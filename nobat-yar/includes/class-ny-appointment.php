@@ -43,13 +43,16 @@ class NY_Appointment {
 		global $wpdb;
 		$table = self::table();
 		for ( $i = 0; $i < 10; $i++ ) {
-			$code = (string) wp_rand( 1000000000, 9999999999 );
+			// کد ۱۰ رقمی. به‌جای wp_rand(1000000000, 9999999999) از دو بخش استفاده
+			// می‌کنیم تا روی PHP 32 بیتی (که عدد صحیح ۳۲ بیتی دارد) خطای
+			// «float given» ندهد و همیشه ۱۰ رقم بماند.
+			$code = (string) wp_rand( 100000000, 999999999 ) . (string) wp_rand( 0, 9 );
 			$hit  = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE tracking_code = %s LIMIT 1", $code ) );
 			if ( ! $hit ) {
 				return $code;
 			}
 		}
-		return $code . wp_rand( 10, 99 );
+		return $code;
 	}
 
 	/**

@@ -156,6 +156,11 @@ class NY_Shortcodes {
 		if ( 'success' === $step && isset( $_GET['ny_code'] ) ) {
 			$code = preg_replace( '/[^0-9A-Za-z]/', '', (string) wp_unslash( $_GET['ny_code'] ) );
 			$apt  = NY_Appointment::get_by_code( $code );
+			// آدرس موفقیت از رزرو حاوی شناسه‌ی عددی نوبت است (نه کد رهگیری)؛
+			// اگر به‌عنوان کد رهگیری یافت نشد، به‌عنوان شناسه‌ی نوبت جست‌وجو می‌شود.
+			if ( ! $apt && is_numeric( $code ) ) {
+				$apt = NY_Appointment::get( (int) $code );
+			}
 			$self = ( is_user_logged_in() && $apt && (int) $apt->patient_id === get_current_user_id() )
 				|| current_user_can( 'ny_manage_all' )
 				|| ( is_user_logged_in() && NY_Receptionist::can_manage_doctor( get_current_user_id(), $apt ? (int) $apt->doctor_id : 0 ) );

@@ -3,7 +3,7 @@
  * Plugin Name:       Nobat Yar (نوبت یار)
  * Plugin URI:        https://github.com/ssinazare/nobat-yar
  * Description:       نظام نوبت‌دهی مطب: رزرو آنلاین نوبت با کد رهگیری، اطلاعیه‌ها، پنل منشی/مدیر (ثبت پزشک، ویرایش نوبت، تسویه خدمات)، پنل بیمار، پرداخت پیش‌پرداخت با ووکامرس، ویجت‌های المنتور، ایمیل اطلاع‌رسانی و چاپ نوبت/فاکتور با دستگاه حرارتی.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sina
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NY_VERSION', '1.1.0' );
+define( 'NY_VERSION', '1.1.1' );
 define( 'NY_PLUGIN_FILE', __FILE__ );
 define( 'NY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -61,6 +61,15 @@ add_action( 'plugins_loaded', 'ny_init' );
  */
 function ny_is_woo_active() {
 	return class_exists( 'WooCommerce' );
+}
+
+/**
+ * تنظیمات افزونه با مقادیر پیش‌فرض.
+ *
+ * @return array
+ */
+function ny_settings() {
+	return NY_U::settings();
 }
 
 /**

@@ -4,7 +4,7 @@ Tags: booking, appointment, doctor, clinic, persian
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 خروجی چاپ با عرض ۵۸ میلی‌متر و بدون حاشیه ساخته می‌شود؛ در پنل چاپگر را روی 58mm تنظیم کنید.
 
 == Changelog ==
+
+= 1.1.1 =
+* رفع خطای فیتال هنگام فعال‌سازی در سایت‌های بدون المنتور (کلاس‌های ویجت فقط در حضور المنتور بارگذاری می‌شوند)
+* رفع خطای «Call to undefined function ny_settings()» که صفحه‌ی رزرو و ثبت نوبت را خراب می‌کرد
+* صفحه‌ی موفقیت پس از رزرو: نمایش صحیح کد رهگیری (قبل‌تر شناسه‌ی نوبت با کد رهگیری مقایسه می‌شد)
+* سازگاری تولید کد رهگیری با PHP 32 بیتی (جلوگیری از خطای rand) و ماندن کد روی ۱۰ رقم
 
 = 1.1.0 =
 * تغییر نام افزونه به «نوبت یار (Nobat Yar)»
