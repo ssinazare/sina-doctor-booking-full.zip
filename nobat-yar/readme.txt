@@ -4,7 +4,7 @@ Tags: booking, appointment, doctor, clinic, persian
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,10 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 خروجی چاپ با عرض ۵۸ میلی‌متر و بدون حاشیه ساخته می‌شود؛ در پنل چاپگر را روی 58mm تنظیم کنید.
 
 == Changelog ==
+
+= 1.1.2 =
+* تشخیص‌پذیری خطا: اگر هنگام فعال‌سازی خطایی رخ دهد، پیام دقیق خطا (به‌جای «مشکلی جدی») در صفحه نمایش داده می‌شود و در فایل activation-error.log داخل پوشه‌ی افزونه هم ثبت می‌شود
+* کنترل نسخه‌ی PHP هنگام فعال‌سازی با پیام راهنما
 
 = 1.1.1 =
 * رفع خطای فیتال هنگام فعال‌سازی در سایت‌های بدون المنتور (کلاس‌های ویجت فقط در حضور المنتور بارگذاری می‌شوند)

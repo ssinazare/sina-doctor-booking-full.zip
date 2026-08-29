@@ -16,11 +16,19 @@ class NY_Activator {
 	 * فعال‌سازی: ساخت جدول، نقش‌ها، گزینه‌های پیش‌فرض و صفحات.
 	 */
 	public static function activate() {
-		self::create_table();
-		self::create_roles();
-		self::create_default_options();
-		self::create_default_pages();
-		flush_rewrite_rules();
+		if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
+			ny_fatal_report( 'نوبت‌یار — خطای فعال‌سازی', 'نوبت‌یار برای کار کردن به PHP نسخه‌ی 7.4 یا بالاتر نیاز دارد؛ نسخه‌ی فعلی سرور/وینی‌لوکال شما: ' . PHP_VERSION . '. لطفاً PHP را به‌روزرسانی کنید.' );
+		}
+
+		try {
+			self::create_table();
+			self::create_roles();
+			self::create_default_options();
+			self::create_default_pages();
+			flush_rewrite_rules();
+		} catch ( \Throwable $e ) {
+			ny_fatal_report( 'نوبت‌یار — خطای فعال‌سازی', 'خطا در مرحله‌ی فعال‌سازی: ' . $e->getMessage() . ' در فایل ' . basename( (string) $e->getFile() ) . ' خط ' . $e->getLine(), $e );
+		}
 	}
 
 	/**
