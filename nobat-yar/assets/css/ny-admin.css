@@ -1,0 +1,190 @@
+/**
+ * نوبت یار — استایل پنل مدیریت/منشی
+ */
+.ny-admin-wrap .ny-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 14px;
+	margin: 20px 0 28px;
+}
+
+.ny-admin-wrap .ny-card {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	padding: 18px;
+	text-decoration: none;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.ny-admin-wrap a.ny-card:hover {
+	border-color: #0f766e;
+	box-shadow: 0 2px 8px rgba(15, 118, 110, 0.15);
+}
+
+.ny-admin-wrap .ny-card-num {
+	font-size: 30px;
+	font-weight: 800;
+	color: #0f766e;
+}
+
+.ny-admin-wrap .ny-card-label {
+	color: #64748b;
+	font-size: 13px;
+}
+
+.ny-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin: 16px 0;
+}
+
+.ny-filters {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.ny-filters input[type="date"],
+.ny-filters input[type="text"] {
+	height: 32px;
+}
+
+.ny-apt-table {
+	margin-top: 8px;
+}
+
+.ny-apt-name {
+	font-weight: 600;
+}
+
+.ny-apt-phone {
+	color: #64748b;
+	font-size: 12px;
+}
+
+.ny-paid {
+	color: #15803d;
+	font-weight: 600;
+}
+
+.ny-badge {
+	display: inline-block;
+	border-radius: 999px;
+	padding: 2px 10px;
+	font-size: 11px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.ny-badge-pending {
+	background: #fef3c7;
+	color: #b45309;
+}
+
+.ny-badge-confirmed {
+	background: #dbeafe;
+	color: #1d4ed8;
+}
+
+.ny-badge-completed {
+	background: #dcfce7;
+	color: #15803d;
+}
+
+.ny-badge-cancelled {
+	background: #fee2e2;
+	color: #b91c1c;
+}
+
+.ny-apt-actions {
+	white-space: nowrap;
+}
+
+.ny-apt-actions .button {
+	margin: 2px 0 2px 4px;
+}
+
+.ny-inline {
+	display: inline;
+}
+
+.ny-form-admin {
+	max-width: 760px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 20px 24px;
+}
+
+.ny-two-col {
+	display: grid;
+	grid-template-columns: 380px 1fr;
+	gap: 24px;
+	align-items: start;
+}
+
+@media (max-width: 960px) {
+	.ny-two-col {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* --- تسویه --- */
+.ny-settle-info {
+	background: #f0fdfa;
+	border: 1px solid #99f6e4;
+	border-radius: 10px;
+	padding: 10px 16px;
+	margin: 14px 0;
+	font-size: 14px;
+}
+
+.ny-settle-table {
+	max-width: 760px;
+	margin-bottom: 14px;
+}
+
+.ny-settle-table td {
+	padding: 8px;
+}
+
+.ny-total-box {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	background: #fff;
+	border: 2px solid #0f766e;
+	border-radius: 10px;
+	padding: 12px 20px;
+	max-width: 760px;
+	margin: 14px 0;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.ny-total-value {
+	font-size: 22px;
+	color: #0f766e;
+}
+
+.ny-visit-row td {
+	background: #f8fafc;
+}
+
+/* --- پنهان‌سازی برای نقش‌های محدود --- */
+body.ny-role-receptionist #adminmenu,
+body.ny-role-patient #adminmenu {
+	/* منوها با remove_menu_page حذف می‌شوند؛ این CSS فقط تکیه‌گاه است */
+}
+
+.ny-toolbar .ny-quick {
+	margin: 0 4px 0 0;
+}
